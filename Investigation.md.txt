@@ -1,0 +1,25 @@
+# Windows Failed Sign-In Investigation
+
+## Objective
+Check whether Windows records a failed sign-in event.
+
+## Evidence
+- Event ID: 4625 (failed sign-in)
+- Time: 3:01:51 PM
+- Logon Type: 2 (interactive sign-in)
+- Status: 0xC000006D (logon failure)
+- Substatus: 0xC0000380 (status code labeled wrong smart-card PIN)
+- Source address: 127.x.x.x (loopback)
+
+## Assessment
+I intentionally entered an incorrect Windows Hello PIN once on this laptop.
+Windows recorded the attempt as a failed interactive sign-in. The loopback
+address is consistent with activity on the same computer.
+
+## Conclusion
+This was a controlled test event. One failed attempt is not evidence of a
+brute-force attack. No escalation is needed for this test.
+
+## Limitations
+This investigation reviewed one event I generated. It does not determine
+whether other suspicious activity occurred.
